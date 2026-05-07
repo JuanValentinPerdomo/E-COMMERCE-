@@ -2,28 +2,36 @@
 
 import Link from 'next/link';
 import { useCartStore } from '@/store/cartStore';
+import { ThemeToggle } from '@/components/ThemeToggle';
 
 export function Header() {
   const totalItems = useCartStore((state) => state.getTotalItems());
 
   return (
-    <header className="bg-slate-900 text-white sticky top-0 z-40">
+    <header className="bg-white dark:bg-slate-900 border-b border-gray-200 dark:border-slate-800 sticky top-0 z-40 transition-colors">
       <div className="max-w-7xl mx-auto px-4 py-4 flex items-center justify-between">
-        <Link href="/" className="text-2xl font-bold">
+        <Link href="/" className="text-2xl font-bold bg-gradient-to-r from-cyan-500 to-blue-600 bg-clip-text text-transparent">
           eCommerce
         </Link>
         <nav className="flex gap-6 items-center">
-          <Link href="/" className="hover:text-cyan-400 transition">
+          <Link
+            href="/"
+            className="text-slate-700 dark:text-slate-300 hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors font-medium"
+          >
             Products
           </Link>
-          <Link href="/cart" className="flex items-center gap-2 hover:text-cyan-400 transition">
+          <Link
+            href="/cart"
+            className="flex items-center gap-2 text-slate-700 dark:text-slate-300 hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors font-medium"
+          >
             <span>🛒 Cart</span>
             {totalItems > 0 && (
-              <span className="bg-red-500 text-white px-2 py-1 rounded-full text-sm font-bold">
+              <span className="bg-red-500 text-white px-2 py-1 rounded-full text-sm font-bold animate-pulse">
                 {totalItems}
               </span>
             )}
           </Link>
+          <ThemeToggle />
         </nav>
       </div>
     </header>

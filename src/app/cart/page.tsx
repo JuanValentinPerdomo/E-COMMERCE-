@@ -22,20 +22,22 @@ export default function CartPage() {
   return (
     <>
       <Header />
-      <main className="min-h-screen bg-gray-100">
-        <div className="max-w-4xl mx-auto px-4 py-8">
-          <h1 className="text-4xl font-bold mb-8 text-slate-900">Shopping Cart</h1>
+      <main className="min-h-screen bg-gradient-to-br from-gray-50 via-white to-gray-50 dark:from-slate-950 dark:via-slate-900 dark:to-slate-950 transition-colors">
+        <div className="max-w-4xl mx-auto px-4 py-12">
+          <h1 className="text-5xl font-bold mb-12 bg-gradient-to-r from-cyan-600 to-blue-600 bg-clip-text text-transparent">
+            Shopping Cart
+          </h1>
 
           {paymentSuccess && (
-            <div className="bg-green-50 border border-green-200 rounded-lg p-4 mb-6">
-              <p className="text-green-800 font-semibold">✅ Payment successful! Thank you for your purchase.</p>
+            <div className="bg-green-50 dark:bg-green-950/30 border border-green-200 dark:border-green-900 rounded-xl p-4 mb-6 animate-pulse">
+              <p className="text-green-800 dark:text-green-300 font-semibold">✅ Payment successful! Thank you for your purchase.</p>
             </div>
           )}
 
           {items.length === 0 ? (
-            <div className="text-center py-12 bg-white rounded-lg">
-              <p className="text-slate-600 text-lg mb-4">Your cart is empty</p>
-              <Link href="/" className="bg-cyan-600 hover:bg-cyan-700 text-white px-6 py-2 rounded transition">
+            <div className="text-center py-20 bg-white dark:bg-slate-800 rounded-xl border border-gray-200 dark:border-slate-700">
+              <p className="text-slate-600 dark:text-slate-400 text-xl mb-6">Your cart is empty</p>
+              <Link href="/" className="inline-block bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-600 hover:to-blue-700 text-white px-6 py-3 rounded-lg font-semibold transition-all">
                 Continue Shopping
               </Link>
             </div>
@@ -47,31 +49,33 @@ export default function CartPage() {
                 ))}
               </div>
 
-              <div className="bg-white rounded-lg p-6 h-fit sticky top-20">
-                <h2 className="text-xl font-bold mb-6">Order Summary</h2>
-                <div className="space-y-4 mb-6">
-                  <div className="flex justify-between">
-                    <span className="text-slate-600">Subtotal</span>
-                    <span className="font-semibold">${subtotal.toFixed(2)}</span>
+              <div className="bg-white dark:bg-slate-800 rounded-xl p-6 h-fit sticky top-20 border border-gray-200 dark:border-slate-700 shadow-lg dark:shadow-slate-900/50">
+                <h2 className="text-2xl font-bold mb-6 text-slate-900 dark:text-slate-100">Order Summary</h2>
+                <div className="space-y-4 mb-8">
+                  <div className="flex justify-between text-slate-600 dark:text-slate-400">
+                    <span>Subtotal</span>
+                    <span className="font-semibold text-slate-900 dark:text-slate-100">${subtotal.toFixed(2)}</span>
                   </div>
-                  <div className="flex justify-between">
-                    <span className="text-slate-600">Shipping</span>
-                    <span className="font-semibold">Free</span>
+                  <div className="flex justify-between text-slate-600 dark:text-slate-400">
+                    <span>Shipping</span>
+                    <span className="font-semibold text-green-600 dark:text-green-400">Free</span>
                   </div>
-                  <div className="border-t pt-4 flex justify-between text-lg font-bold">
-                    <span>Total</span>
-                    <span className="text-cyan-600">${subtotal.toFixed(2)}</span>
+                  <div className="border-t border-gray-200 dark:border-slate-700 pt-4 flex justify-between text-lg">
+                    <span className="font-bold text-slate-900 dark:text-slate-100">Total</span>
+                    <span className="font-bold bg-gradient-to-r from-cyan-500 to-blue-600 bg-clip-text text-transparent text-xl">
+                      ${subtotal.toFixed(2)}
+                    </span>
                   </div>
                 </div>
                 <button
                   onClick={handlePayment}
-                  className="w-full bg-cyan-600 hover:bg-cyan-700 text-white py-3 rounded font-semibold transition"
+                  className="w-full bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-600 hover:to-blue-700 text-white py-3 rounded-lg font-semibold transition-all duration-200 active:scale-95"
                 >
-                  Pagar
+                  Complete Payment
                 </button>
                 <Link
                   href="/"
-                  className="block text-center mt-3 text-cyan-600 hover:text-cyan-700 transition"
+                  className="block text-center mt-4 text-cyan-600 dark:text-cyan-400 hover:text-cyan-700 dark:hover:text-cyan-300 transition font-medium"
                 >
                   Continue Shopping
                 </Link>
