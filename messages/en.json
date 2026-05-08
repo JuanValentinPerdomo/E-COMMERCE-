@@ -1,0 +1,51 @@
+{
+  "header": {
+    "logo": "eCommerce",
+    "products": "Products",
+    "cart": "Cart",
+    "language": "Language"
+  },
+  "home": {
+    "title": "Products Catalog",
+    "subtitle": "Discover our amazing collection",
+    "search": "Search products...",
+    "filterByCategory": "Filter by Category:",
+    "allProducts": "All Products",
+    "loading": "Loading products...",
+    "noProducts": "No products found",
+    "noProductsDescription": "Try adjusting your filters or search",
+    "clearFilters": "Clear Filters"
+  },
+  "product": {
+    "addToCart": "Add to Cart",
+    "viewCart": "View Cart",
+    "backToProducts": "← Back to Products",
+    "price": "Price",
+    "category": "Category",
+    "reviews": "reviews",
+    "youMightAlsoLike": "You Might Also Like",
+    "basedOn": "Based on the"
+  },
+  "cart": {
+    "title": "Shopping Cart",
+    "empty": "Your cart is empty",
+    "emptyDescription": "Add some products to get started!",
+    "continueShoppingButton": "Continue Shopping",
+    "orderSummary": "Order Summary",
+    "subtotal": "Subtotal",
+    "shipping": "Shipping",
+    "total": "Total",
+    "completePayment": "Complete Payment",
+    "paymentSuccess": "✅ Payment successful! Thank you for your purchase.",
+    "remove": "Remove",
+    "free": "Free"
+  },
+  "error": {
+    "title": "Something went wrong",
+    "tryAgain": "Try Again"
+  },
+  "empty": {
+    "noProducts": "No products",
+    "noProductsAvailable": "No products available"
+  }
+}

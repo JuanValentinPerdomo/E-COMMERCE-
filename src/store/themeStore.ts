@@ -6,37 +6,37 @@ type Theme = 'light' | 'dark' | 'system';
 interface ThemeStore {
   theme: Theme;
   setTheme: (theme: Theme) => void;
-  isDark: () => boolean;
+  initialized: boolean;
+  initialize: () => void;
 }
 
 export const useThemeStore = create<ThemeStore>()(
   persist(
-    (set, get) => ({
+    (set) => ({
       theme: 'system',
-
-      setTheme: (theme) => {
+      initialized: false,
+      setTheme: (theme: Theme) => {
         set({ theme });
         applyTheme(theme);
       },
-
-      isDark: () => {
-        const theme = get().theme;
-        if (theme === 'system') {
-          return window.matchMedia('(prefers-color-scheme: dark)').matches;
-        }
-        return theme === 'dark';
+      initialize: () => {
+        const theme = useThemeStore.getState().theme;
+        applyTheme(theme);
+        set({ initialized: true });
       },
     }),
     {
       name: 'theme-storage',
-      onRehydrate: (state) => {
-        applyTheme((state as any).state.theme);
+      onRehydrateStorage: () => (state) => {
+        if (state) {
+          applyTheme(state.theme);
+        }
       },
     }
   )
 );
 
-function applyTheme(theme: Theme) {
+export function applyTheme(theme: Theme) {
   if (typeof window === 'undefined') return;
 
   const isDark =

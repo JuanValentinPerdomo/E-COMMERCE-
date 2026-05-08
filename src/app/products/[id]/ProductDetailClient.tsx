@@ -1,13 +1,14 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import Link from 'next/link';
 import { Product } from '@/types';
 import { apiService } from '@/services/apiService';
 import { useCartStore } from '@/store/cartStore';
 import { Header } from '@/components/Header/Header';
 import { ProductRecommendations } from '@/components/Product/ProductRecommendations';
-import { useErrorHandler } from '@/components/Error/ErrorBoundary';
+import { ProductDetailSkeleton } from '@/components/Product/ProductDetailSkeleton';
+import { ErrorState } from '@/components/ErrorState';
 
 interface ProductDetailClientProps {
   productId: number;
@@ -18,8 +19,17 @@ export function ProductDetailClient({ productId }: ProductDetailClientProps) {
   const [allProducts, setAllProducts] = useState<Product[]>([]);
   const [quantity, setQuantity] = useState(1);
   const [loading, setLoading] = useState(true);
-  const { error, handleError, clearError } = useErrorHandler();
+  const [error, setError] = useState<string | null>(null);
   const addItem = useCartStore((state) => state.addItem);
+
+  const clearError = useCallback(() => setError(null), []);
+  const handleError = useCallback((err: unknown) => {
+    if (err instanceof Error) {
+      setError(err.message);
+    } else {
+      setError(String(err));
+    }
+  }, []);
 
   useEffect(() => {
     const loadData = async () => {
@@ -54,11 +64,8 @@ export function ProductDetailClient({ productId }: ProductDetailClientProps) {
       <>
         <Header />
         <main className="min-h-screen bg-gradient-to-br from-gray-50 via-white to-gray-50 dark:from-slate-950 dark:via-slate-900 dark:to-slate-950">
-          <div className="max-w-7xl mx-auto px-4 py-8">
-            <div className="animate-spin inline-block">
-              <span className="text-4xl">⏳</span>
-            </div>
-            <p className="text-slate-600 dark:text-slate-400 mt-4">Loading product...</p>
+          <div className="max-w-7xl mx-auto px-4 py-12">
+            <ProductDetailSkeleton />
           </div>
         </main>
       </>

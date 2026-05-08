@@ -1,0 +1,51 @@
+{
+  "header": {
+    "logo": "eCommerce",
+    "products": "Productos",
+    "cart": "Carrito",
+    "language": "Idioma"
+  },
+  "home": {
+    "title": "Catálogo de Productos",
+    "subtitle": "Descubre nuestra increíble colección",
+    "search": "Buscar productos...",
+    "filterByCategory": "Filtrar por Categoría:",
+    "allProducts": "Todos los Productos",
+    "loading": "Cargando productos...",
+    "noProducts": "No se encontraron productos",
+    "noProductsDescription": "Intenta ajustar tus filtros o búsqueda",
+    "clearFilters": "Limpiar Filtros"
+  },
+  "product": {
+    "addToCart": "Agregar al Carrito",
+    "viewCart": "Ver Carrito",
+    "backToProducts": "← Volver a Productos",
+    "price": "Precio",
+    "category": "Categoría",
+    "reviews": "reseñas",
+    "youMightAlsoLike": "También te puede interesar",
+    "basedOn": "Basado en la categoría"
+  },
+  "cart": {
+    "title": "Carrito de Compras",
+    "empty": "Tu carrito está vacío",
+    "emptyDescription": "¡Agrega algunos productos para empezar!",
+    "continueShoppingButton": "Continuar Comprando",
+    "orderSummary": "Resumen del Pedido",
+    "subtotal": "Subtotal",
+    "shipping": "Envío",
+    "total": "Total",
+    "completePayment": "Completar Pago",
+    "paymentSuccess": "✅ ¡Pago exitoso! Gracias por tu compra.",
+    "remove": "Eliminar",
+    "free": "Gratis"
+  },
+  "error": {
+    "title": "Algo salió mal",
+    "tryAgain": "Intentar de Nuevo"
+  },
+  "empty": {
+    "noProducts": "No hay productos",
+    "noProductsAvailable": "Sin productos disponibles"
+  }
+}

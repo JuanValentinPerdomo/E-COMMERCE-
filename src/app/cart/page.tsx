@@ -4,6 +4,7 @@ import { useState } from 'react';
 import Link from 'next/link';
 import { Header } from '@/components/Header/Header';
 import { CartItem } from '@/components/Cart/CartItem';
+import { EmptyState } from '@/components/EmptyState';
 import { useCartStore } from '@/store/cartStore';
 
 export default function CartPage() {
@@ -35,12 +36,15 @@ export default function CartPage() {
           )}
 
           {items.length === 0 ? (
-            <div className="text-center py-20 bg-white dark:bg-slate-800 rounded-xl border border-gray-200 dark:border-slate-700">
-              <p className="text-slate-600 dark:text-slate-400 text-xl mb-6">Your cart is empty</p>
-              <Link href="/" className="inline-block bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-600 hover:to-blue-700 text-white px-6 py-3 rounded-lg font-semibold transition-all">
-                Continue Shopping
-              </Link>
-            </div>
+            <EmptyState
+              icon="🛒"
+              title="Your cart is empty"
+              description="Add some products to get started!"
+              action={{
+                label: 'Continue Shopping',
+                onClick: () => window.location.href = '/',
+              }}
+            />
           ) : (
             <div className="grid md:grid-cols-3 gap-6">
               <div className="md:col-span-2 space-y-4">

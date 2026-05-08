@@ -1,7 +1,12 @@
+import createNextIntlPlugin from 'next-intl/plugin';
 import type { NextConfig } from "next";
 
+const withNextIntl = createNextIntlPlugin('./i18n.ts');
+
 const nextConfig: NextConfig = {
-  /* config options here */
+  experimental: {
+    optimizePackageImports: ['next-intl'],
+  },
 };
 
-export default nextConfig;
+export default withNextIntl(nextConfig);
