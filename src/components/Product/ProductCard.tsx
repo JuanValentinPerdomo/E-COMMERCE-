@@ -3,23 +3,31 @@
 import { Product } from '@/types';
 import { useCartStore } from '@/store/cartStore';
 import { useState } from 'react';
-import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 
 interface ProductCardProps {
   product: Product;
 }
 
 export function ProductCard({ product }: ProductCardProps) {
+  const router = useRouter();
   const [quantity, setQuantity] = useState(1);
   const addItem = useCartStore((state) => state.addItem);
 
-  const handleAddToCart = () => {
+  const handleAddToCart = (e: React.MouseEvent) => {
+    e.stopPropagation();
     addItem(product, quantity);
     setQuantity(1);
   };
 
+  const handleCardClick = () => {
+    router.push(`/products/${product.id}`);
+  };
+
   return (
-    <div className="bg-white dark:bg-slate-800 rounded-xl shadow-md dark:shadow-slate-900/50 overflow-hidden hover:shadow-xl dark:hover:shadow-lg hover:scale-105 transition-all duration-300 border border-gray-100 dark:border-slate-700">
+    <div
+      onClick={handleCardClick}
+      className="bg-white dark:bg-slate-800 rounded-xl shadow-md dark:shadow-slate-900/50 overflow-hidden hover:shadow-xl dark:hover:shadow-lg hover:scale-105 transition-all duration-300 border border-gray-100 dark:border-slate-700 cursor-pointer">
       <div className="relative h-48 bg-gradient-to-br from-gray-50 to-gray-100 dark:from-slate-700 dark:to-slate-800 flex items-center justify-center">
         <img
           src={product.image}
@@ -28,11 +36,9 @@ export function ProductCard({ product }: ProductCardProps) {
         />
       </div>
       <div className="p-4 space-y-3">
-        <Link href={`/products/${product.id}`}>
-          <h3 className="font-semibold text-sm hover:text-cyan-600 dark:hover:text-cyan-400 transition truncate text-slate-900 dark:text-slate-100">
-            {product.title}
-          </h3>
-        </Link>
+        <h3 className="font-semibold text-sm text-slate-900 dark:text-slate-100 truncate">
+          {product.title}
+        </h3>
         <p className="text-gray-600 dark:text-slate-400 text-xs line-clamp-2">{product.description}</p>
         <div className="flex items-center gap-2">
           <span className="text-yellow-500">⭐ {product.rating.rate}</span>
@@ -51,7 +57,11 @@ export function ProductCard({ product }: ProductCardProps) {
             type="number"
             min="1"
             value={quantity}
-            onChange={(e) => setQuantity(parseInt(e.target.value) || 1)}
+            onChange={(e) => {
+              e.stopPropagation();
+              setQuantity(parseInt(e.target.value) || 1);
+            }}
+            onClick={(e) => e.stopPropagation()}
             className="w-16 border border-gray-300 dark:border-slate-600 dark:bg-slate-700 dark:text-slate-100 rounded-lg px-2 py-2 text-center text-sm focus:outline-none focus:ring-2 focus:ring-cyan-500"
           />
           <button

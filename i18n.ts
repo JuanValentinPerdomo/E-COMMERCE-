@@ -1,11 +1,14 @@
 import { getRequestConfig } from 'next-intl/server';
 
-export default getRequestConfig(async ({ requestLocale }) => {
-  let locale = requestLocale;
+const locales = ['en', 'es'];
 
-  // Ensure that the locale is valid
-  if (!locale || !['en', 'es'].includes(locale)) {
-    locale = 'es';
+export default getRequestConfig(async ({ requestLocale }) => {
+  // requestLocale puede ser una Promise en algunos casos
+  const resolvedLocale = await Promise.resolve(requestLocale);
+  const locale = (resolvedLocale || 'es') as string;
+
+  if (!locales.includes(locale)) {
+    throw new Error(`Invalid locale: ${locale}`);
   }
 
   return {

@@ -12,8 +12,13 @@ export function Header() {
   return (
     <header className="bg-white dark:bg-slate-900 border-b border-gray-200 dark:border-slate-800 sticky top-0 z-40 transition-colors">
       <div className="max-w-7xl mx-auto px-4 py-4 flex items-center justify-between">
-        <Link href="/" className="text-2xl font-bold bg-gradient-to-r from-cyan-500 to-blue-600 bg-clip-text text-transparent">
-          {t('header.logo')}
+        <Link href="/" className="flex items-center gap-2 hover:opacity-80 transition">
+          <div className="w-10 h-10 bg-gradient-to-br from-cyan-500 to-blue-600 rounded-lg flex items-center justify-center text-white font-bold text-lg shadow-lg">
+            🛍️
+          </div>
+          <span className="text-2xl font-bold bg-gradient-to-r from-cyan-500 to-blue-600 bg-clip-text text-transparent">
+            {t('header.logo')}
+          </span>
         </Link>
         <nav className="flex gap-4 items-center">
           <Link

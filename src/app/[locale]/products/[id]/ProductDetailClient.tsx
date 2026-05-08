@@ -6,7 +6,7 @@ import { Product } from '@/types';
 import { apiService } from '@/services/apiService';
 import { useCartStore } from '@/store/cartStore';
 import { Header } from '@/components/Header/Header';
-import { ProductRecommendations } from '@/components/Product/ProductRecommendations';
+import { ProductRecommendationsAI } from '@/components/Product/ProductRecommendationsAI';
 import { ProductDetailSkeleton } from '@/components/Product/ProductDetailSkeleton';
 import { ErrorState } from '@/components/ErrorState';
 
@@ -179,8 +179,8 @@ export function ProductDetailClient({ productId }: ProductDetailClientProps) {
             </div>
           </div>
 
-          {/* Recommendations */}
-          <ProductRecommendations
+          {/* Recommendations (AI-powered) */}
+          <ProductRecommendationsAI
             currentProductId={product.id}
             products={allProducts}
           />
